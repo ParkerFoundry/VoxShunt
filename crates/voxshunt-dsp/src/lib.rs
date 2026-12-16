@@ -33,7 +33,7 @@ mod tests {
         let slice = &samples[skip_frames * 2..];
         let mut sum = 0.0_f64;
         let mut count = 0usize;
-        for frame in slice.chunks_exact(2) {
+        for frame in slice.as_chunks::<2>().0 {
             sum += (frame[0] as f64) * (frame[0] as f64);
             count += 1;
         }
@@ -179,7 +179,9 @@ mod tests {
         proc.process_interleaved_stereo(&mut buf);
 
         let right_max = buf
-            .chunks_exact(2)
+            .as_chunks::<2>()
+            .0
+            .iter()
             .fold(0.0_f32, |acc, f| acc.max(f[1].abs()));
         assert_eq!(right_max, 0.0, "Right channel should remain completely silent");
     }

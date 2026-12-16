@@ -126,7 +126,7 @@ impl ProfileProcessor {
         let mut any_clipped = false;
         let coeff = self.gain_smooth_coeff;
 
-        for frame in samples.chunks_exact_mut(2) {
+        for frame in samples.as_chunks_mut::<2>().0 {
             let (eq_l, eq_r) = self.eq.process_frame(frame[0], frame[1]);
 
             // Click-free 1-pole exponential gain smoothing (~5 ms time constant).

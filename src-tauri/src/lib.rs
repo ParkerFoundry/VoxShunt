@@ -49,7 +49,7 @@ pub fn run() {
             });
 
             let engine = AudioEngine::new(Some(meter_cb), Some(ledger_cb))
-                .map_err(|e| std::io::Error::new(std::io::ErrorKind::Other, e.to_string()))?;
+                .map_err(|e| std::io::Error::other(e.to_string()))?;
 
             engine.apply_configuration(
                 initial_config.virtual_sink_id.clone(),
