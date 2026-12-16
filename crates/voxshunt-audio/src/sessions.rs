@@ -8,7 +8,7 @@ use std::path::Path;
 #[cfg(windows)]
 use windows::core::{Interface, PWSTR};
 #[cfg(windows)]
-use windows::Win32::Foundation::CloseHandle;
+use windows::Win32::Foundation::{CloseHandle, S_OK};
 #[cfg(windows)]
 use windows::Win32::Media::Audio::{
     eRender, AudioSessionStateActive, AudioSessionStateExpired, IAudioSessionControl2,
@@ -123,7 +123,8 @@ pub fn list_audio_apps() -> AudioResult<Vec<AudioApp>> {
             if state == AudioSessionStateExpired {
                 continue;
             }
-            if unsafe { ctrl2.IsSystemSoundsSession() }.is_ok() {
+            // IsSystemSoundsSession returns S_OK if it IS system sounds, S_FALSE if it is a normal app.
+            if unsafe { ctrl2.IsSystemSoundsSession() } == S_OK {
                 continue;
             }
             let pid = unsafe { ctrl2.GetProcessId() }.unwrap_or(0);
