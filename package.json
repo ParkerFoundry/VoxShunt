@@ -1,5 +1,6 @@
 {
   "name": "voxshunt",
+  "description": "Lightweight Windows per-app audio router and real-time parametric EQ mixer",
   "private": true,
   "version": "0.1.0",
   "type": "module",

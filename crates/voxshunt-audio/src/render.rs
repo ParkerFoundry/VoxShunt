@@ -217,7 +217,10 @@ fn run_render_loop(
 
     let mut task_index = 0u32;
     let mmcss_handle = unsafe {
-        let task_name: Vec<u16> = "Pro Audio".encode_utf16().chain(std::iter::once(0)).collect();
+        let task_name: Vec<u16> = "Pro Audio"
+            .encode_utf16()
+            .chain(std::iter::once(0))
+            .collect();
         AvSetMmThreadCharacteristicsW(PCWSTR(task_name.as_ptr()), &mut task_index).ok()
     };
 

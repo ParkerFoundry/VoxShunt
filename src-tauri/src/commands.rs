@@ -45,7 +45,9 @@ pub fn get_full_state(state: State<'_, AppState>) -> Result<FullStatePayload, St
 }
 
 #[tauri::command]
-pub fn refresh_audio_environment(state: State<'_, AppState>) -> Result<EnvironmentSnapshot, String> {
+pub fn refresh_audio_environment(
+    state: State<'_, AppState>,
+) -> Result<EnvironmentSnapshot, String> {
     state.engine.trigger_reconcile();
     let devices = list_playback_devices().map_err(|e| e.to_string())?;
     let apps = list_audio_apps().map_err(|e| e.to_string())?;
@@ -184,10 +186,7 @@ pub fn update_profile_meta(
 }
 
 #[tauri::command]
-pub fn delete_profile(
-    state: State<'_, AppState>,
-    profile_id: String,
-) -> Result<AppConfig, String> {
+pub fn delete_profile(state: State<'_, AppState>, profile_id: String) -> Result<AppConfig, String> {
     let cfg = {
         let mut cfg = state.config.lock();
         if cfg.profiles.len() <= 1 {

@@ -53,8 +53,12 @@ impl StereoMeter {
 
         self.peak_l = block_peak_l.max(self.peak_l * decay).min(1.0);
         self.peak_r = block_peak_r.max(self.peak_r * decay).min(1.0);
-        self.rms_l = (block_rms_l * 0.45 + self.rms_l * 0.55).max(self.rms_l * decay).min(1.0);
-        self.rms_r = (block_rms_r * 0.45 + self.rms_r * 0.55).max(self.rms_r * decay).min(1.0);
+        self.rms_l = (block_rms_l * 0.45 + self.rms_l * 0.55)
+            .max(self.rms_l * decay)
+            .min(1.0);
+        self.rms_r = (block_rms_r * 0.45 + self.rms_r * 0.55)
+            .max(self.rms_r * decay)
+            .min(1.0);
 
         if self.peak_l < 1e-5 {
             self.peak_l = 0.0;

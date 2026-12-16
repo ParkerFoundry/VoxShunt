@@ -83,7 +83,7 @@ struct EngineState {
     running: bool,
     virtual_sink_id: Option<String>,
     profiles: HashMap<String, ManagedProfile>,
-    rules: HashMap<String, RoutingRule>, // app_id -> rule
+    rules: HashMap<String, RoutingRule>,   // app_id -> rule
     captures: HashMap<u32, ActiveCapture>, // pid -> active loopback capture
     routed_pids: HashSet<u32>,
     last_error: Option<String>,
@@ -180,7 +180,9 @@ impl AudioEngine {
                 .collect();
             for id in removed {
                 st.profiles.remove(&id);
-                let _ = self.mixer_tx.send(MixerCommand::RemoveProfile { profile_id: id });
+                let _ = self
+                    .mixer_tx
+                    .send(MixerCommand::RemoveProfile { profile_id: id });
             }
 
             // Upsert profiles
@@ -301,9 +303,7 @@ impl AudioEngine {
             virtual_sink_id: st.virtual_sink_id.clone(),
             virtual_sink_name: sink_name,
             active_captures: st.captures.len(),
-            active_renders: self
-                .active_renders_count
-                .load(Ordering::Relaxed),
+            active_renders: self.active_renders_count.load(Ordering::Relaxed),
             sample_rate: ENGINE_SAMPLE_RATE,
             last_error: st.last_error.clone(),
         }
@@ -508,7 +508,10 @@ fn run_mixer_loop(
     #[cfg(windows)]
     let mmcss_handle = unsafe {
         let mut task_index = 0u32;
-        let task_name: Vec<u16> = "Pro Audio".encode_utf16().chain(std::iter::once(0)).collect();
+        let task_name: Vec<u16> = "Pro Audio"
+            .encode_utf16()
+            .chain(std::iter::once(0))
+            .collect();
         AvSetMmThreadCharacteristicsW(PCWSTR(task_name.as_ptr()), &mut task_index).ok()
     };
 
@@ -544,7 +547,10 @@ fn run_mixer_loop(
                             profile_id,
                             MixerProfileSlot {
                                 target_device_id,
-                                processor: ProfileProcessor::new(shared_dsp, ENGINE_SAMPLE_RATE as f32),
+                                processor: ProfileProcessor::new(
+                                    shared_dsp,
+                                    ENGINE_SAMPLE_RATE as f32,
+                                ),
                             },
                         );
                     }
@@ -560,7 +566,13 @@ fn run_mixer_loop(
                     profile_id,
                     consumer,
                 } => {
-                    captures.insert(pid, CaptureInput { profile_id, consumer });
+                    captures.insert(
+                        pid,
+                        CaptureInput {
+                            profile_id,
+                            consumer,
+                        },
+                    );
                 }
                 MixerCommand::ReassignCaptureStream { pid, profile_id } => {
                     if let Some(cap) = captures.get_mut(&pid) {
@@ -589,7 +601,8 @@ fn run_mixer_loop(
         }
 
         let mut active_target_devices: HashSet<String> = HashSet::new();
-        let emit_meters = meter_cb.is_some() && last_meter_emit.elapsed() >= Duration::from_millis(33);
+        let emit_meters =
+            meter_cb.is_some() && last_meter_emit.elapsed() >= Duration::from_millis(33);
         if emit_meters {
             meter_updates.clear();
         }
@@ -695,7 +708,8 @@ fn run_mixer_loop(
                 }
             }
 
-            if let (Some(render_slot), Some(buf)) = (renders.get_mut(dev_id), device_bufs.get(dev_id))
+            if let (Some(render_slot), Some(buf)) =
+                (renders.get_mut(dev_id), device_bufs.get(dev_id))
             {
                 // Clamp master device sum safely in case multiple hot profiles share one physical output.
                 let free = render_slot.producer.slots().min(buf.len());

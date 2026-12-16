@@ -6,8 +6,13 @@ use tauri::{AppHandle, Emitter, Manager};
 
 pub fn setup_tray(app: &AppHandle) -> tauri::Result<()> {
     let show_item = MenuItem::with_id(app, "show", "Open VoxShunt Mixer", true, None::<&str>)?;
-    let toggle_item =
-        MenuItem::with_id(app, "toggle_engine", "Start / Stop Audio Engine", true, None::<&str>)?;
+    let toggle_item = MenuItem::with_id(
+        app,
+        "toggle_engine",
+        "Start / Stop Audio Engine",
+        true,
+        None::<&str>,
+    )?;
     let reset_item = MenuItem::with_id(
         app,
         "reset_routing",
@@ -16,10 +21,18 @@ pub fn setup_tray(app: &AppHandle) -> tauri::Result<()> {
         None::<&str>,
     )?;
     let sep = PredefinedMenuItem::separator(app)?;
-    let quit_item =
-        MenuItem::with_id(app, "quit", "Quit VoxShunt (Restore Audio)", true, None::<&str>)?;
+    let quit_item = MenuItem::with_id(
+        app,
+        "quit",
+        "Quit VoxShunt (Restore Audio)",
+        true,
+        None::<&str>,
+    )?;
 
-    let menu = Menu::with_items(app, &[&show_item, &toggle_item, &reset_item, &sep, &quit_item])?;
+    let menu = Menu::with_items(
+        app,
+        &[&show_item, &toggle_item, &reset_item, &sep, &quit_item],
+    )?;
 
     let icon = Image::from_bytes(include_bytes!("../icons/32x32.png"))?;
 

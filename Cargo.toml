@@ -10,7 +10,8 @@ members = [
 version = "0.1.0"
 edition = "2021"
 license = "MIT"
-authors = ["VoxShunt Contributors"]
+authors = ["Colby Parker"]
+repository = "https://github.com/Colby-Blaine/VoxShunt"
 
 [workspace.dependencies]
 serde = { version = "1", features = ["derive"] }

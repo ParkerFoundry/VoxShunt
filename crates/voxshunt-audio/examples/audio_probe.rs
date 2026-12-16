@@ -50,8 +50,8 @@ fn main() {
             "Policy roundtrip mismatch!"
         );
         reset_app_playback_endpoint(my_pid).expect("reset_app_playback_endpoint failed");
-        let after_reset =
-            get_app_playback_endpoint(my_pid).expect("get_app_playback_endpoint after reset failed");
+        let after_reset = get_app_playback_endpoint(my_pid)
+            .expect("get_app_playback_endpoint after reset failed");
         println!("  Readback after reset: {:?}", after_reset);
         assert!(after_reset.is_none(), "Expected None after reset");
         println!("  SUCCESS: Per-app routing verified cleanly on this Windows build!");

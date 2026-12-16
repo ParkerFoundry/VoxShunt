@@ -182,9 +182,11 @@ pub fn list_audio_apps() -> AudioResult<Vec<AudioApp>> {
 
     let mut apps: Vec<AudioApp> = grouped.into_values().collect();
     apps.sort_by(|a, b| {
-        b.is_playing
-            .cmp(&a.is_playing)
-            .then_with(|| a.display_name.to_lowercase().cmp(&b.display_name.to_lowercase()))
+        b.is_playing.cmp(&a.is_playing).then_with(|| {
+            a.display_name
+                .to_lowercase()
+                .cmp(&b.display_name.to_lowercase())
+        })
     });
 
     Ok(apps)

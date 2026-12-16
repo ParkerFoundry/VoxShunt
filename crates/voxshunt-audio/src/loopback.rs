@@ -22,11 +22,11 @@ use windows::Win32::Media::Audio::{
     ActivateAudioInterfaceAsync, IActivateAudioInterfaceAsyncOperation,
     IActivateAudioInterfaceCompletionHandler, IActivateAudioInterfaceCompletionHandler_Impl,
     IAudioCaptureClient, IAudioClient, AUDCLNT_BUFFERFLAGS_SILENT, AUDCLNT_SHAREMODE_SHARED,
-    AUDCLNT_STREAMFLAGS_EVENTCALLBACK, AUDCLNT_STREAMFLAGS_LOOPBACK,
-    AUDIOCLIENT_ACTIVATION_PARAMS, AUDIOCLIENT_ACTIVATION_PARAMS_0,
-    AUDIOCLIENT_ACTIVATION_TYPE_PROCESS_LOOPBACK, AUDIOCLIENT_PROCESS_LOOPBACK_PARAMS,
-    PROCESS_LOOPBACK_MODE_INCLUDE_TARGET_PROCESS_TREE, VIRTUAL_AUDIO_DEVICE_PROCESS_LOOPBACK,
-    WAVEFORMATEX, WAVEFORMATEXTENSIBLE, WAVEFORMATEXTENSIBLE_0,
+    AUDCLNT_STREAMFLAGS_EVENTCALLBACK, AUDCLNT_STREAMFLAGS_LOOPBACK, AUDIOCLIENT_ACTIVATION_PARAMS,
+    AUDIOCLIENT_ACTIVATION_PARAMS_0, AUDIOCLIENT_ACTIVATION_TYPE_PROCESS_LOOPBACK,
+    AUDIOCLIENT_PROCESS_LOOPBACK_PARAMS, PROCESS_LOOPBACK_MODE_INCLUDE_TARGET_PROCESS_TREE,
+    VIRTUAL_AUDIO_DEVICE_PROCESS_LOOPBACK, WAVEFORMATEX, WAVEFORMATEXTENSIBLE,
+    WAVEFORMATEXTENSIBLE_0,
 };
 #[cfg(windows)]
 use windows::Win32::Media::KernelStreaming::{
@@ -116,9 +116,8 @@ fn activate_process_loopback_client(pid: u32) -> AudioResult<IAudioClient> {
         },
     };
 
-    const _: () = assert!(
-        std::mem::size_of::<RawBlobPropVariant>() == std::mem::size_of::<PROPVARIANT>()
-    );
+    const _: () =
+        assert!(std::mem::size_of::<RawBlobPropVariant>() == std::mem::size_of::<PROPVARIANT>());
 
     let prop = RawBlobPropVariant {
         vt: VT_BLOB.0,
@@ -327,7 +326,10 @@ fn run_capture_loop(
     // Elevate capture thread priority via MMCSS.
     let mut task_index = 0u32;
     let mmcss_handle = unsafe {
-        let task_name: Vec<u16> = "Pro Audio".encode_utf16().chain(std::iter::once(0)).collect();
+        let task_name: Vec<u16> = "Pro Audio"
+            .encode_utf16()
+            .chain(std::iter::once(0))
+            .collect();
         AvSetMmThreadCharacteristicsW(PCWSTR(task_name.as_ptr()), &mut task_index).ok()
     };
 
@@ -353,13 +355,7 @@ fn run_capture_loop(
             let mut buf_flags = 0u32;
 
             let hr = unsafe {
-                capture_client.GetBuffer(
-                    &mut data_ptr,
-                    &mut num_frames,
-                    &mut buf_flags,
-                    None,
-                    None,
-                )
+                capture_client.GetBuffer(&mut data_ptr, &mut num_frames, &mut buf_flags, None, None)
             };
             if hr.is_err() {
                 break;

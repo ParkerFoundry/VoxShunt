@@ -40,7 +40,9 @@ pub(crate) fn create_enumerator() -> AudioResult<IMMDeviceEnumerator> {
 pub(crate) fn device_id_string(device: &IMMDevice) -> AudioResult<String> {
     unsafe {
         let pwstr = device.GetId()?;
-        let s = pwstr.to_string().map_err(|e| AudioError::Windows(e.to_string()))?;
+        let s = pwstr
+            .to_string()
+            .map_err(|e| AudioError::Windows(e.to_string()))?;
         CoTaskMemFree(Some(pwstr.0 as _));
         Ok(s)
     }

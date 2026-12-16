@@ -23,7 +23,8 @@ pub fn builtin_presets() -> Vec<EqPreset> {
         EqPreset {
             id: "fps-footsteps".into(),
             name: "FPS Tactical".into(),
-            description: "Trims sub-bass rumble and boosts 2–6 kHz spatial cues and footsteps.".into(),
+            description: "Trims sub-bass rumble and boosts 2–6 kHz spatial cues and footsteps."
+                .into(),
             config: EqConfig {
                 enabled: true,
                 preamp_db: -2.0,
@@ -42,7 +43,8 @@ pub fn builtin_presets() -> Vec<EqPreset> {
         EqPreset {
             id: "warm-music".into(),
             name: "Warm Studio Music".into(),
-            description: "Gentle low-end weight and airy treble lift for fatigue-free listening.".into(),
+            description: "Gentle low-end weight and airy treble lift for fatigue-free listening."
+                .into(),
             config: EqConfig {
                 enabled: true,
                 preamp_db: -1.5,
@@ -80,7 +82,8 @@ pub fn builtin_presets() -> Vec<EqPreset> {
         EqPreset {
             id: "vocal-clarity".into(),
             name: "Vox Clarity (Chat)".into(),
-            description: "High-passes desk rumble and lifts speech intelligibility for Discord/comms.".into(),
+            description:
+                "High-passes desk rumble and lifts speech intelligibility for Discord/comms.".into(),
             config: EqConfig {
                 enabled: true,
                 preamp_db: -1.0,

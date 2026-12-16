@@ -10,6 +10,7 @@ dist-ssr/
 
 # Tauri / Rust
 *.rs.bk
+src-tauri/gen/
 
 # Editor / OS
 .vscode/*

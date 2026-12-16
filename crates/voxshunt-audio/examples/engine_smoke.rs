@@ -1,7 +1,5 @@
 use std::time::Duration;
-use voxshunt_audio::{
-    get_default_playback_device_id, ProcessLoopbackCapture, WasapiRenderStream,
-};
+use voxshunt_audio::{get_default_playback_device_id, ProcessLoopbackCapture, WasapiRenderStream};
 
 fn main() {
     println!("=== VoxShunt WASAPI Loopback + Render Smoke Test ===");

@@ -17,9 +17,11 @@ pub struct AppConfig {
 
 impl Default for AppConfig {
     fn default() -> Self {
-        let detected_sink = list_playback_devices()
-            .ok()
-            .and_then(|devs| devs.into_iter().find(|d| d.is_virtual_candidate).map(|d| d.id));
+        let detected_sink = list_playback_devices().ok().and_then(|devs| {
+            devs.into_iter()
+                .find(|d| d.is_virtual_candidate)
+                .map(|d| d.id)
+        });
 
         Self {
             virtual_sink_id: detected_sink,
@@ -106,9 +108,11 @@ pub fn load_config() -> AppConfig {
                 parsed.profiles = default_profiles();
             }
             if parsed.virtual_sink_id.is_none() {
-                parsed.virtual_sink_id = list_playback_devices()
-                    .ok()
-                    .and_then(|devs| devs.into_iter().find(|d| d.is_virtual_candidate).map(|d| d.id));
+                parsed.virtual_sink_id = list_playback_devices().ok().and_then(|devs| {
+                    devs.into_iter()
+                        .find(|d| d.is_virtual_candidate)
+                        .map(|d| d.id)
+                });
             }
             return parsed;
         }
@@ -121,8 +125,8 @@ pub fn load_config() -> AppConfig {
 pub fn save_config(cfg: &AppConfig) -> Result<(), String> {
     let dir = config_dir();
     fs::create_dir_all(&dir).map_err(|e| format!("Failed to create config dir: {e}"))?;
-    let json =
-        serde_json::to_string_pretty(cfg).map_err(|e| format!("Failed to serialize config: {e}"))?;
+    let json = serde_json::to_string_pretty(cfg)
+        .map_err(|e| format!("Failed to serialize config: {e}"))?;
     fs::write(config_path(), json).map_err(|e| format!("Failed to write config: {e}"))?;
     Ok(())
 }

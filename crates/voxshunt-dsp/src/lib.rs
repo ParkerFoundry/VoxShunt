@@ -52,7 +52,10 @@ mod tests {
         let in_rms = rms_left(&input, 480);
         let out_rms = rms_left(&output, 480);
         let diff_db = linear_to_db(out_rms / in_rms).abs();
-        assert!(diff_db < 0.01, "Expected unity pass-through, got {diff_db} dB diff");
+        assert!(
+            diff_db < 0.01,
+            "Expected unity pass-through, got {diff_db} dB diff"
+        );
     }
 
     #[test]
@@ -108,13 +111,19 @@ mod tests {
         let mut low_out = low_in.clone();
         proc.process_interleaved_stereo(&mut low_out);
         let low_gain = linear_to_db(rms_left(&low_out, 4800) / rms_left(&low_in, 4800));
-        assert!(low_gain > 4.5 && low_gain < 6.5, "Expected ~+5.5 dB at 40Hz, got {low_gain:.2} dB");
+        assert!(
+            low_gain > 4.5 && low_gain < 6.5,
+            "Expected ~+5.5 dB at 40Hz, got {low_gain:.2} dB"
+        );
 
         let hi_in = generate_stereo_sine(14_000.0, 0.15, 9600);
         let mut hi_out = hi_in.clone();
         proc.process_interleaved_stereo(&mut hi_out);
         let hi_gain = linear_to_db(rms_left(&hi_out, 2400) / rms_left(&hi_in, 2400));
-        assert!(hi_gain < -4.0 && hi_gain > -6.5, "Expected ~-5 dB at 14kHz, got {hi_gain:.2} dB");
+        assert!(
+            hi_gain < -4.0 && hi_gain > -6.5,
+            "Expected ~-5 dB at 14kHz, got {hi_gain:.2} dB"
+        );
     }
 
     #[test]
@@ -137,7 +146,10 @@ mod tests {
         let tail_max = buf[4000 * 2..]
             .iter()
             .fold(0.0_f32, |acc, &s| acc.max(s.abs()));
-        assert!(tail_max < 1e-5, "Expected silent tail after mute, got {tail_max}");
+        assert!(
+            tail_max < 1e-5,
+            "Expected silent tail after mute, got {tail_max}"
+        );
         assert!(meter.peak_l.is_finite() && meter.peak_r.is_finite());
     }
 
@@ -158,8 +170,14 @@ mod tests {
         let meter = proc.process_interleaved_stereo(&mut hot);
 
         let max_sample = hot.iter().fold(0.0_f32, |acc, &s| acc.max(s.abs()));
-        assert!(max_sample < 1.0, "Limiter should stay strictly below 1.0, got {max_sample}");
-        assert!(meter.clipped, "Meter should report clipping engagement on hot signal");
+        assert!(
+            max_sample < 1.0,
+            "Limiter should stay strictly below 1.0, got {max_sample}"
+        );
+        assert!(
+            meter.clipped,
+            "Meter should report clipping engagement on hot signal"
+        );
     }
 
     #[test]
@@ -183,7 +201,10 @@ mod tests {
             .0
             .iter()
             .fold(0.0_f32, |acc, f| acc.max(f[1].abs()));
-        assert_eq!(right_max, 0.0, "Right channel should remain completely silent");
+        assert_eq!(
+            right_max, 0.0,
+            "Right channel should remain completely silent"
+        );
     }
 
     #[test]
