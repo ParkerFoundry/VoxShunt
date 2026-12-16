@@ -1,0 +1,24 @@
+[package]
+name = "voxshunt"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "VoxShunt — Windows Per-App Audio Router & Parametric EQ Mixer"
+
+[lib]
+name = "voxshunt_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+dirs = "6"
+parking_lot.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tracing.workspace = true
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+voxshunt-audio.workspace = true
+voxshunt-dsp.workspace = true

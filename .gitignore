@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+target/
+src-tauri/target/
+
+# Build outputs
+dist/
+dist-ssr/
+*.local
+
+# Tauri / Rust
+*.rs.bk
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp

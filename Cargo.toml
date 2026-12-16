@@ -1,0 +1,25 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/voxshunt-dsp",
+    "crates/voxshunt-audio",
+    "src-tauri",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["VoxShunt Contributors"]
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tracing = "0.1"
+arc-swap = "1"
+rtrb = "0.3"
+crossbeam-channel = "0.5"
+parking_lot = "0.12"
+voxshunt-dsp = { path = "crates/voxshunt-dsp" }
+voxshunt-audio = { path = "crates/voxshunt-audio" }
