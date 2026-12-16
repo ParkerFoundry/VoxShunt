@@ -4,8 +4,8 @@
   <p><strong>Lightweight Windows Per-App Audio Router &amp; Real-Time Parametric EQ Mixer</strong></p>
 
   <p>
-    <a href="https://github.com/Colby-Blaine/VoxShunt/actions/workflows/ci.yml">
-      <img src="https://github.com/Colby-Blaine/VoxShunt/actions/workflows/ci.yml/badge.svg" alt="CI Status" />
+    <a href="https://github.com/ParkerFoundry/VoxShunt/actions/workflows/ci.yml">
+      <img src="https://github.com/ParkerFoundry/VoxShunt/actions/workflows/ci.yml/badge.svg" alt="CI Status" />
     </a>
     <img src="https://img.shields.io/badge/Rust-WASAPI%20%2B%20DSP-d89b3c?logo=rust&logoColor=white" alt="Rust" />
     <img src="https://img.shields.io/badge/Tauri%20v2-React%20%2B%20TypeScript-4e8cc2?logo=tauri&logoColor=white" alt="Tauri v2" />
