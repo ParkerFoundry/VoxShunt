@@ -117,6 +117,10 @@ export async function emergencyResetRouting(): Promise<EngineStatus> {
   return invoke<EngineStatus>("emergency_reset_routing");
 }
 
+export async function quitApp(): Promise<void> {
+  return invoke<void>("quit_app");
+}
+
 export async function listenMeters(
   handler: (updates: ProfileMeterUpdate[]) => void
 ): Promise<UnlistenFn> {

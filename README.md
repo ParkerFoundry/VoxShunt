@@ -89,7 +89,7 @@ flowchart LR
 | **Pure-Rust DSP (`voxshunt-dsp`)** | Transposed Direct Form II biquads (Low Shelf, Peaking, High Shelf, HPF, LPF) with denormal flushing, analytical transfer-function evaluation, click-free 5 ms exponential gain smoothing, soft-knee `tanh` clipping guard, and stereo Peak/RMS ballistics. Completely OS-independent and verified with sine-wave unit tests. |
 | **Lock-Free Audio Path** | Audio threads never contend on UI mutexes: per-process capture streams feed `rtrb` wait-free SPSC ring buffers, while EQ/volume updates swap atomically via `arc-swap` generation counters. Excess buffer drift is bounded to ~45 ms so latency stays tight across multi-hour sessions. |
 | **Windows COM / WASAPI (`voxshunt-audio`)** | Uses `IAudioPolicyConfigFactory` (`Windows.Media.Internal.AudioPolicyConfig`, supporting both Win11 21H2+ and Win10 IIDs) to silently park routed apps, `VIRTUAL_AUDIO_DEVICE_PROCESS_LOOPBACK` to capture per-PID trees at 48 kHz float32, and shared-mode `AUDCLNT_STREAMFLAGS_AUTOCONVERTPCM` render streams elevated via MMCSS (`Pro Audio`). |
-| **Crash-Safe Routing Ledger** | Active routed PIDs are persisted to `%APPDATA%\VoxShunt\active_routes.json`. Stopping the engine, quitting from the tray, clicking **Reset Audio**, or relaunching after an unexpected termination automatically restores Windows' per-app routing back to default. |
+| **Crash-Safe Watchdog & Ledger** | Active routed PIDs are persisted to `%APPDATA%\VoxShunt\active_routes.json`, and a detached zero-CPU kernel watchdog (`--watchdog <pid>`) waits on the parent process handle. Even if VoxShunt is killed via `Ctrl+C`, Task Manager, or a crash, the watchdog immediately wakes up and surgically restores every app parked on the virtual sink. |
 
 ---
 

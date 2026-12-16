@@ -4,6 +4,7 @@ import {
   RotateCcw,
   Settings,
   AlertTriangle,
+  LogOut,
 } from "lucide-react";
 import type { AudioDevice, EngineStatus } from "../types/audio";
 import { VoxEmblem } from "./VoxEmblem";
@@ -18,6 +19,7 @@ interface HeaderBarProps {
   onRefresh: () => void;
   onEmergencyReset: () => void;
   onOpenSettings: () => void;
+  onQuitApp: () => void;
 }
 
 export function HeaderBar({
@@ -30,6 +32,7 @@ export function HeaderBar({
   onRefresh,
   onEmergencyReset,
   onOpenSettings,
+  onQuitApp,
 }: HeaderBarProps) {
   const virtualCandidates = devices.filter((d) => d.is_virtual_candidate);
   const otherDevices = devices.filter((d) => !d.is_virtual_candidate);
@@ -171,6 +174,14 @@ export function HeaderBar({
           className="p-1.5 rounded-sm bg-[#161920] border border-[#2a2f39] text-[#a5aab5] hover:text-[#f2b84b] hover:border-[#6b5228] transition cursor-pointer"
         >
           <Settings size={14} />
+        </button>
+
+        <button
+          onClick={onQuitApp}
+          title="Quit VoxShunt and restore all Windows audio"
+          className="p-1.5 rounded-sm bg-[#161920] border border-[#2a2f39] text-[#a5aab5] hover:text-[#ff9f96] hover:border-[#c0392b] transition cursor-pointer"
+        >
+          <LogOut size={14} />
         </button>
       </div>
     </header>

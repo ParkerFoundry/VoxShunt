@@ -337,3 +337,9 @@ pub fn emergency_reset_routing(state: State<'_, AppState>) -> Result<EngineStatu
         .map_err(|e| e.to_string())?;
     Ok(state.engine.status())
 }
+
+#[tauri::command]
+pub fn quit_app(app: tauri::AppHandle, state: State<'_, AppState>) {
+    state.engine.stop();
+    app.exit(0);
+}

@@ -10,7 +10,9 @@ use std::ffi::c_void;
 #[cfg(windows)]
 use windows::core::{IInspectable, Interface, GUID, HRESULT, HSTRING};
 #[cfg(windows)]
-use windows::Win32::Media::Audio::{eConsole, eMultimedia, eRender, EDataFlow, ERole};
+use windows::Win32::Media::Audio::{
+    eCommunications, eConsole, eMultimedia, eRender, EDataFlow, ERole,
+};
 #[cfg(windows)]
 use windows::Win32::System::WinRT::RoGetActivationFactory;
 
@@ -219,6 +221,7 @@ pub fn reset_app_playback_endpoint(pid: u32) -> AudioResult<()> {
     let factory = RawPolicyFactory::acquire()?;
     factory.set_persisted_endpoint(pid, eRender, eConsole, None)?;
     factory.set_persisted_endpoint(pid, eRender, eMultimedia, None)?;
+    let _ = factory.set_persisted_endpoint(pid, eRender, eCommunications, None);
     Ok(())
 }
 

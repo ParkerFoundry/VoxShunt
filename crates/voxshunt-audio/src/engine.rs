@@ -7,7 +7,8 @@ use crate::devices::{get_default_playback_device_id, list_playback_devices};
 use crate::error::{AudioError, AudioResult};
 use crate::loopback::{ProcessLoopbackCapture, ENGINE_CHANNELS, ENGINE_SAMPLE_RATE};
 use crate::policy::{
-    clear_all_persisted_app_endpoints, reset_app_playback_endpoint, set_app_playback_endpoint,
+    clear_all_persisted_app_endpoints, get_app_playback_endpoint, reset_app_playback_endpoint,
+    set_app_playback_endpoint,
 };
 use crate::render::WasapiRenderStream;
 use crate::sessions::list_audio_apps;
@@ -280,10 +281,14 @@ impl AudioEngine {
         clear_all_persisted_app_endpoints()
     }
 
-    /// Restore a list of PIDs left behind by an unclean crash on a previous run.
-    pub fn recover_orphaned_pids(pids: &[u32]) {
+    /// Restore a list of PIDs left behind by an unclean crash on a previous run,
+    /// and surgically restore any currently running apps still persisted to `virtual_sink_id`.
+    pub fn recover_orphaned_routes(pids: &[u32], virtual_sink_id: Option<&str>) {
         for &pid in pids {
             let _ = reset_app_playback_endpoint(pid);
+        }
+        if let Some(sink_id) = virtual_sink_id {
+            restore_apps_persisted_to_sink(sink_id);
         }
     }
 
@@ -325,6 +330,20 @@ impl Drop for AudioEngine {
     }
 }
 
+fn restore_apps_persisted_to_sink(sink_id: &str) {
+    let Ok(apps) = list_audio_apps() else {
+        return;
+    };
+    for app in apps {
+        for pid in app.pids {
+            let persisted = get_app_playback_endpoint(pid).ok().flatten();
+            if persisted.as_deref() == Some(sink_id) {
+                let _ = reset_app_playback_endpoint(pid);
+            }
+        }
+    }
+}
+
 fn unroute_all_locked(
     st: &mut EngineState,
     mixer_tx: &Sender<MixerCommand>,
@@ -338,6 +357,9 @@ fn unroute_all_locked(
         if let Err(e) = reset_app_playback_endpoint(pid) {
             tracing::warn!(pid, "Failed to reset app playback endpoint on stop: {e}");
         }
+    }
+    if let Some(ref sink_id) = st.virtual_sink_id {
+        restore_apps_persisted_to_sink(sink_id);
     }
     if let Some(cb) = ledger_cb {
         cb(Vec::new());

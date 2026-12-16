@@ -8,6 +8,7 @@ pub mod render;
 pub mod sessions;
 pub mod types;
 
+pub use com::wait_for_process_exit;
 pub use devices::{get_default_playback_device_id, is_virtual_sink_name, list_playback_devices};
 pub use engine::{AudioEngine, LedgerCallback, MeterCallback};
 pub use error::{AudioError, AudioResult};

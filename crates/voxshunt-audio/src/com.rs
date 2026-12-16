@@ -1,5 +1,11 @@
 #[cfg(windows)]
+use windows::Win32::Foundation::CloseHandle;
+#[cfg(windows)]
 use windows::Win32::System::Com::{CoInitializeEx, CoUninitialize, COINIT_MULTITHREADED};
+#[cfg(windows)]
+use windows::Win32::System::Threading::{
+    OpenProcess, WaitForSingleObject, INFINITE, PROCESS_SYNCHRONIZE,
+};
 
 /// RAII guard for COM initialization on the current thread.
 /// Tolerates `RPC_E_CHANGED_MODE` (e.g. when called on a UI/STA thread).
@@ -36,3 +42,18 @@ impl Drop for ComGuard {
         }
     }
 }
+
+/// Block the current thread with zero CPU usage until the Windows process `pid` exits.
+/// Returns immediately if `pid` has already exited or cannot be opened.
+#[cfg(windows)]
+pub fn wait_for_process_exit(pid: u32) {
+    unsafe {
+        if let Ok(handle) = OpenProcess(PROCESS_SYNCHRONIZE, false, pid) {
+            let _ = WaitForSingleObject(handle, INFINITE);
+            let _ = CloseHandle(handle);
+        }
+    }
+}
+
+#[cfg(not(windows))]
+pub fn wait_for_process_exit(_pid: u32) {}

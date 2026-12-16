@@ -292,6 +292,7 @@ export function App() {
         onRefresh={() => refreshEnv(true)}
         onEmergencyReset={handleEmergencyReset}
         onOpenSettings={() => setSettingsOpen(true)}
+        onQuitApp={() => api.quitApp()}
       />
 
       {(bannerError || status.last_error) && (
