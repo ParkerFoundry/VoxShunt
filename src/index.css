@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #0b0c0e;
+  --bg-panel: #131519;
+  --bg-well: #1a1d23;
+  --bg-elevated: #20242c;
+  --border-machined: #2a2f39;
+  --border-brass: #6b5228;
+  --accent-brass: #d89b3c;
+  --accent-amber: #f2b84b;
+  --accent-crimson: #c0392b;
+  --accent-phosphor: #5ba87a;
+  --text-primary: #e6e2d8;
+  --text-muted: #8b8f99;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", "Cascadia Mono", "Consolas", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle industrial panel with chamfered top-right highlight */
+.panel-industrial {
+  background: linear-gradient(180deg, #15181d 0%, #111317 100%);
+  border: 1px solid var(--border-machined);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.03),
+    0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+.panel-well {
+  background: #0d0f12;
+  border: 1px solid #22262f;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+
+/* Subtle metallic top accent line for active strip */
+.strip-active {
+  border-color: rgba(216, 155, 60, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(242, 184, 75, 0.2),
+    0 0 18px rgba(216, 155, 60, 0.08);
+}
+
+/* Custom vertical range fader */
+input[type="range"].fader-vertical {
+  -webkit-appearance: none;
+  appearance: none;
+  writing-mode: vertical-lr;
+  direction: rtl;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].fader-vertical::-webkit-slider-runnable-track {
+  width: 6px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #1d2129 0%, #0d0f12 100%);
+  border: 1px solid #2b303a;
+}
+
+input[type="range"].fader-vertical::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 14px;
+  margin-left: -10px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #404652 0%, #242830 50%, #3a404b 100%);
+  border: 1px solid #d89b3c;
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(242, 184, 75, 0.4);
+}
+
+input[type="range"].fader-vertical:hover::-webkit-slider-thumb {
+  border-color: #f2b84b;
+  background: linear-gradient(180deg, #4b5260 0%, #2b303a 50%, #444b57 100%);
+}
+
+/* Custom horizontal slider for EQ controls */
+input[type="range"].slider-tech {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: #232730;
+  outline: none;
+}
+
+input[type="range"].slider-tech::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: #d89b3c;
+  border: 1px solid #f7d288;
+  cursor: pointer;
+}
+
+/* Dark sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d0f12;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2b303a;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #444b58;
+}
